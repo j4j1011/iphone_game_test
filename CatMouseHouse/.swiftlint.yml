@@ -1,0 +1,20 @@
+included:
+  - CatMouseHouse
+  - CatMouseHouseTests
+line_length:
+  warning: 130
+  error: 180
+identifier_name:
+  min_length: 2
+  excluded: [x, y, z, dt, id]
+type_body_length:
+  warning: 400
+disabled_rules:
+  - todo
+custom_rules:
+  gamecore_no_scenekit:
+    name: "GameCore must not import SceneKit/UIKit/MultipeerConnectivity"
+    regex: '^import (SceneKit|UIKit|MultipeerConnectivity)'
+    included: ".*GameCore/.*\\.swift"
+    severity: error
+    message: "GameCore is a pure-Swift rules layer (plan.md architecture rule)."

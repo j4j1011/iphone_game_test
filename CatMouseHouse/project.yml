@@ -1,0 +1,56 @@
+# XcodeGen project definition.
+# On macOS: `brew install xcodegen && xcodegen generate` in this directory
+# to produce CatMouseHouse.xcodeproj. (Hand-writing a pbxproj is error-prone;
+# this file is the source of truth for the project structure.)
+name: CatMouseHouse
+options:
+  bundleIdPrefix: com.catmousehouse
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    TARGETED_DEVICE_FAMILY: "1" # iPhone only (spec: iPad out of scope)
+targets:
+  CatMouseHouse:
+    type: application
+    platform: iOS
+    sources:
+      - path: CatMouseHouse
+    info:
+      path: CatMouseHouse/Info.plist
+      properties:
+        UILaunchStoryboardName: ""
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        # Both keys below are REQUIRED for MultipeerConnectivity on iOS 14+.
+        # Missing either one makes discovery fail silently. (tasks.md T004)
+        NSLocalNetworkUsageDescription: >-
+          貓抓老鼠需要使用區域網路，才能找到附近的玩家並進行連線對戰。
+        NSBonjourServices:
+          - _catmouse._tcp
+          - _catmouse._udp
+  CatMouseHouseTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CatMouseHouseTests
+    dependencies:
+      - target: CatMouseHouse
+schemes:
+  CatMouseHouse:
+    build:
+      targets:
+        CatMouseHouse: all
+    test:
+      targets:
+        - CatMouseHouseTests
